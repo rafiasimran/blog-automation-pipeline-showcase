@@ -28,16 +28,17 @@ flowchart LR
 
 ## What broke, and how I fixed it
 
-The first real runs taught me more than the build itself. Four things went wrong:
+The first real runs taught me more than the build itself. Five things went wrong:
 
 1. **The model I asked for didn't exist any more.** Google had retired the model name in my code, so every request came back 404. Now the pipeline asks the API which models are available and picks the newest stable one.
 2. **The model's reply had extra text after the JSON.** My parser crashed. I added a response schema to the request, made the parsing tolerant of stray text, and added retries with backoff.
 3. **An API key was saved with blank lines after it.** The request was rejected as an invalid header. Keys are now cleaned before they're used.
 4. **That error message leaked part of the key into my log file.** This was the important one. I rotated the key, cleaned the log, and made every message go through a redaction step before it's printed or saved. There's a test for it now.
+5. **Google's model was overloaded on the day.** In late October a scheduled run failed because the newest Gemini model kept answering "503: high demand". Nothing was lost (the topic stayed in the queue), but that week's draft never arrived. Now the pipeline lines up the three newest models and moves on to the next one if the first is busy, with a test that fakes an overloaded model.
 
 ## Built with
 
-Python, the Gemini API, the DEV (Forem) REST API, GitHub Actions (scheduled runs, secrets, artifacts) and pytest. There are 11 unit tests, and they run before every pipeline run. The whole thing costs nothing to run.
+Python, the Gemini API, the DEV (Forem) REST API, GitHub Actions (scheduled runs, secrets, artifacts) and pytest. There are 13 unit tests, and they run before every pipeline run. The whole thing costs nothing to run.
 
 ## First result
 
