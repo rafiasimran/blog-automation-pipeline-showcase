@@ -45,6 +45,3 @@ Python, the Gemini API, the DEV (Forem) REST API, GitHub Actions (scheduled runs
 The first real run produced a 1,229-word article, *What is Physical AI? Perception, Planning and Control Explained*, which passed every check and arrived in my DEV drafts in under a minute.
 
 ---
-
-**Rafia Imran** · Munich / remote
-[Live CV](https://rafiaimran.cloud) · [Blog on DEV](https://dev.to/rafiacloud) · imranrafia25789@gmail.com
