@@ -4,7 +4,7 @@ I write technical posts about AI, data and testing, and I wanted a system that d
 
 Every Tuesday, a GitHub Actions job picks the next topic from my queue, asks the Gemini API for a draft, checks that draft against my own quality rules, and drops it into my [DEV](https://dev.to/rafiacloud) account as an unpublished draft. I read it, fix what needs fixing, and hit publish myself.
 
-The code lives in a private repo. If you're hiring and want to look through it, send me a message (details at the bottom) and I'll give you access.
+The code lives in a private repo. If you're hiring and want to look through it, contact me through my GitHub profile to discuss a walkthrough or a sanitized code sample.
 
 ## How it works
 
@@ -38,7 +38,7 @@ The first real runs taught me more than the build itself. Five things went wrong
 
 ## Built with
 
-Python, the Gemini API, the DEV (Forem) REST API, GitHub Actions (scheduled runs, secrets, artifacts) and pytest. There are 13 unit tests, and they run before every pipeline run. The whole thing costs nothing to run.
+Python, the Gemini API, the DEV (Forem) REST API, GitHub Actions (scheduled runs, secrets, artifacts) and pytest. There are 13 unit tests, and they run before every pipeline run. The workflow was designed around available free quotas; provider limits and pricing may change.
 
 ## First result
 
